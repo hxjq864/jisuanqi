@@ -1,0 +1,150 @@
+$(function () {
+
+    //添加youToBe视频
+    //var v = document.getElementsByClassName("youtube");
+    //if (v.length > 0) {
+    //    for (var n = 0; n < v.length; n++) {
+    //        var p = document.createElement("div");
+    //        p.innerHTML = labnolThumb(v[n].dataset.embed);
+    //        p.onclick = labnolIframe;
+    //        v[n].appendChild(p);
+    //    }
+    //}
+    if (window.addEventListener) {
+        window.addEventListener("load", te(), false);
+        document.addEventListener("DomContentLoaded",
+            function () {
+                setTimeout(te(), 750)
+            },
+            false)
+    } else {
+        window.onload = te();
+        setTimeout(te(), 1e3)
+    }
+})
+//添加youToBe视频
+function te() {
+    if (!r) {
+        var r = 1;
+        lts = document.getElementsByClassName("youtube");
+        for (var s = 0, o = lts.length; s < o; s += 1) {
+            p = lts[s];
+            vid = p.dataset.embed;
+            p.innerHTML = labnolThumb(vid);
+            bgCss = "#youtube_" + vid + " { background-image: url(https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg);}";
+            addCss(bgCss);
+            p.onclick = play
+        }
+    }
+    var r = ""
+}
+function labnolThumb(vid) {
+    return '<div id="youtube_' + vid + '" class="pL"><div class="play"></div><div class="ctrl"><div class="Lctrl"></div><div class="Rctrl"></div></div></div>';
+};
+function play(r) {
+    if (typeof r === "string") {
+        tH = document.getElementById(r);
+        aP = 0
+    } else {
+        tH = this;
+        aP = 1
+    }
+    vid = tH.dataset.embed;
+    eU = "https://www.youtube.com/embed/" + vid + "?"
+    aHgh = tH.clientHeight;
+    aSt = ""
+    tH.innerHTML = '<iframe id="iF_' + vid + '" width="' + tH.clientWidth * 2 + '" height="' + aHgh + '" src="' + eU + "autoplay=" + aP + '&controls=1&rel=0&showinfo=0" frameborder="0" style="' + aSt + '" allowfullscreen allow="autoplay"></iframe>';
+};
+function getElementsByClassName(e, n, r) {
+    if (t.getElementsByClassName) {
+        getElementsByClassName = function (e, n, r) {
+            r = r || t;
+            var i = r.getElementsByClassName(e),
+                s = n ? new RegExp("\\b" + n + "\\b", "i") : null,
+                o = [],
+                u;
+            for (var a = 0, f = i.length; a < f; a += 1) {
+                u = i[a];
+                if (!s || s.test(u.nodeName)) {
+                    o.push(u)
+                }
+            }
+            return o
+        }
+    } else if (t.evaluate) {
+        getElementsByClassName = function (e, n, r) {
+            n = n || "*";
+            r = r || t;
+            var i = e.split(" "),
+                s = "",
+                o = "http://www.w3.org/1999/xhtml",
+                u = t.documentElement.namespaceURI === o ? o : null,
+                a = [],
+                f,
+                l;
+            for (var c = 0,
+                     h = i.length; c < h; c += 1) {
+                s += "[contains(concat(' ', @class, ' '), ' " + i[c] + " ')]"
+            }
+            try {
+                f = t.evaluate(".//" + n + s, r, u, 0, null)
+            } catch (p) {
+                f = t.evaluate(".//" + n + s, r, null, 0, null)
+            }
+            while (l = f.iterateNext()) {
+                a.push(l)
+            }
+            return a
+        }
+    } else {
+        getElementsByClassName = function (e, n, r) {
+            n = n || "*";
+            r = r || t;
+            var i = e.split(" "),
+                s = [],
+                o = n === "*" && r.all ? r.all : r.getElementsByTagName(n),
+                u,
+                a = [],
+                f;
+            for (var l = 0,
+                     c = i.length; l < c; l += 1) {
+                s.push(new RegExp("(^|\\s)" + i[l] + "(\\s|$)"))
+            }
+            for (var h = 0,
+                     p = o.length; h < p; h += 1) {
+                u = o[h];
+                f = false;
+                for (var v = 0,
+                         m = s.length; v < m; v += 1) {
+                    f = s[v].test(u.className);
+                    if (!f) {
+                        break
+                    }
+                }
+                if (f) {
+                    a.push(u)
+                }
+            }
+            return a
+        }
+    }
+    return getElementsByClassName(e, n, r)
+};
+function addCss(e) {
+    var n = document.createElement("style");
+    n.type = "text/css";
+    if (n.styleSheet) {
+        n.styleSheet.cssText = e
+    } else {
+        n.appendChild(document.createTextNode(e))
+    }
+    document.getElementsByTagName("head")[0].appendChild(n)
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,362 @@
+$(document).ready(function() {
+	
+	$(".ser-btn").click(function(e) {
+		$('.header').toggleClass('ser-con');
+		$('#key').focus();
+		e.stopPropagation();
+	})
+	$(document).click(function() {
+		$('.header').removeClass('ser-con');
+	})
+	$(".search").click(function(e) {
+		e.stopPropagation();
+	})
+
+
+
+	// privacy
+	$('.foot-popu .popuBtn01,.foot-popu .popuBtn02').click(function() {
+	
+		var Days = 3650;
+		var exp = new Date();
+		exp.setTime(exp.getTime() + Days * 24 * 60 * 60 * 1000);
+		document.cookie = "name=test" + ";expires=" + exp.toGMTString() + ";path=/";
+		$('.foot-popu').addClass('popu-on');
+	})
+
+
+	$(".navBtn").click(function(e) {
+		$(".nav").slideToggle();
+		e.stopPropagation();
+	});
+
+
+	$(".toTop").click(function() {
+		$("body,html").animate({
+			"scrollTop": 0
+		}, 500);
+	});
+	$(window).scroll(function() {
+		var _top = $(window).scrollTop();
+		if (_top < 400) {
+			$(".toTop").stop().fadeOut(500);
+			if (window.screen.width <= 768) {
+				$(".fix-foot").attr({
+					display: "block"
+				})
+				$(".fix-foot").stop().fadeOut(500);
+			}
+
+
+		} else {
+			$(".toTop").stop().fadeIn(500);
+			if (window.screen.width <= 768) {
+				$(".fix-foot").stop().fadeIn(500);
+			}
+
+		}
+	});
+
+	$(".TAB_CLICK li").click(function() {
+
+		$(".TAB_CLICK li").removeClass('on');
+		$(this).addClass('on');
+		$('.table-box').hide();
+		$('.table-box').eq($(this).index()).show();
+
+	});
+	$('#bankey').keypress(function(event) {
+		if (event.which === 13) { 
+			event.preventDefault(); 
+			$('#Mess').submit(); 
+		}
+	});
+
+	$('#key').keypress(function(event) {
+		if (event.which === 13) { 
+			event.preventDefault(); 
+			$('#Message').submit(); 
+		}
+	});
+
+  
+
+	
+	if ($(document).width() >= 1200) {
+    var product_v = $('.nav>ul>li').attr('data-value');
+    var justLoaded = true;
+
+    function setHoverStyles(show) {
+        $('.jianbian').css('background', show ? '#ffffff' : 'linear-gradient(to bottom,#001b34 0%,rgba(250,250,250,0))');
+        $('.logo>img').attr('src', show ? '/images/logo_write.png' : '/images/logo.png');
+        $('.ser-btn>img').attr('src', show ? '/images/search_write.png' : '/images/icon-search01.png');
+        $('.header .nav>ul>li>a').css('color', show ? '#001b34' : '#ffffff');
+        if (!show && product_v != 1) {
+            $('.header').css('background-color', '#001b34');
+        }
+    }
+
+    function handleHover(hoverElementId, menuItemId) {
+        $(menuItemId).hover(
+            function() {
+                if (!justLoaded) {
+                    $(hoverElementId).show();
+                    setHoverStyles(true);
+                    $(this).children('a').css('color', '#ffa508');
+                    $('.hover_column').css({'color': '#112a42', 'font-weight': 'bold'});
+                    $('.suspend_column>ul').hide();
+                    $('.suspend_ul1').show();
+                    if (product_v != 1) {
+                        $('.header').css('background-color', '#ffffff');
+                    }
+                }
+            },
+            function() {
+                $(hoverElementId).hide();
+                setHoverStyles(false);
+            }
+        );
+    }
+
+    // Apply hover effect to menu items
+    handleHover('#hover_product', '#li_product');
+    handleHover('#hover_knowledge', '#li_knowledge');
+    handleHover('#hover_app', '#li_app');
+    handleHover('#hover_stock', '#li_stock');
+
+    // Handle hover for panel elements
+   	$('.panl').hover(
+			function() {
+				$(this).show();
+				
+				$('.jianbian').css('background', '#ffffff');
+				$('.logo>img').attr('src', '/images/logo_write.png');
+				$('.ser-btn>img').attr('src', '/images/search_write.png');
+				var customValue = $(this).data("value");
+				$('#' + customValue).children('a').css('color', '#ffa508');
+				if(product_v == 1){
+					$('.header .nav>ul>li>a').css('color', '#001b34');	
+				}else{
+					$('.header').css('background-color', '#ffffff');	
+					$('.header .nav>ul>li>a').css('color', '#001b34');	
+				}
+				
+
+			},
+			function() {
+				$(this).hide();
+				
+				$('.header .nav>ul>li>a').css('color', '#ffffff');
+				$('.logo>img').attr('src', '/images/logo.png');
+				$('.ser-btn>img').attr('src', '/images/icon-search01.png');
+				$('.suspend_column').children('a').css('color', '#808080');
+				$('.suspend_column').children('a').css('font-weight', 'normal');
+				$('.suspend_column').children('span').css('color', '#808080');
+				$('.suspend_column').children('span').css('font-weight', 'normal');
+				var customValue = $(this).data("value");
+				$('#' + customValue).children('a').css('color', '#ffffff');
+				if(product_v == 1){
+					
+					$('.jianbian').css('background', 'linear-gradient(to bottom,#001b34 0%,rgba(250,250,250,0))');
+				}else{
+					$('.header').css('background-color', '#001b34');
+	
+				}
+				
+			}
+		);
+    $('.suspend_column').hover(
+			function() {
+				$('.suspend_column>ul').css('display', 'none'); 
+				$(this).children('ul').css('display', 'block'); 
+				$(this).siblings('.suspend_column').children('a').css('color', '#808080');
+				$(this).siblings('.suspend_column').children('a').css('font-weight', 'normal');
+				$(this).siblings('.suspend_column').children('span').css('color', '#808080');
+				$(this).siblings('.suspend_column').children('span').css('font-weight', 'normal');
+				$(this).children('a').css('color', '#112a42');
+				$(this).children('a').css('font-weight', 'bold');
+				$(this).children('span').css('color', '#112a42');
+				$(this).children('span').css('font-weight', 'bold');
+			},
+		);
+
+    // Reset justLoaded on mouse move
+    $(document).on('mousemove', function() {
+        justLoaded = false;
+    });
+
+    // Set justLoaded to true when clicking on a navigation item
+    $('.header .nav>ul>li>a').on('click', function() {
+        justLoaded = true;
+    });
+
+    // Handle back/forward navigation
+    $(window).on('popstate', function() {
+        justLoaded = true;
+    });
+
+
+		
+	}
+	
+	var isMobile_contact =
+			/iphone|ipod|ipad|android|mobile|blackberry|webos|incognito|webmate|bada|nokia|lg|ucweb|skyfire/i.test(
+				navigator.userAgent
+			);
+	if(isMobile_contact){
+	    $('.content_email').attr('href', 'https://wa.me/8617344894490').addClass('content_what_mobile');
+	    
+	}else{
+	    $('.content_email').attr('href', 'mailto:sale@chalcoaluminum.com');
+	}
+	
+	var isDragging = false;
+				var startX, scrollLeft;
+
+				$(".draggable-container").on("mousedown", function(e) {
+					isDragging = true;
+					startX = e.pageX - $(this).offset().left;
+					scrollLeft = $(this).scrollLeft();
+					$(this).css("cursor", "grabbing").addClass("no-select");
+				});
+
+				$(window).on("mouseup", function() {
+					isDragging = false;
+					$(".draggable-container").css("cursor", "grab").removeClass("no-select");
+				});
+
+				$(".draggable-container").on("mousemove", function(e) {
+					if (!isDragging) return;
+					e.preventDefault();
+					var x = e.pageX - $(this).offset().left;
+					var walk = (x - startX) * 3; // scroll-fast
+					$(this).scrollLeft(scrollLeft - walk);
+				});
+
+				$(".draggable-container").on("mouseleave", function() {
+					isDragging = false;
+					$(this).css("cursor", "grab").removeClass("no-select");
+				});
+				
+  var lang = $('html').attr('lang') || 'en';
+
+
+  var i18n = {
+    en: {
+      expand:   'Click to see all <span class="arrow"></span>',
+      collapse: 'Click to collapse <span class="arrow up"></span>'
+    },
+    ja: {
+      expand:   'すべて表示する <span class="arrow"></span>',
+      collapse: '折りたたむ <span class="arrow up"></span>'
+    },
+    es: {
+      expand:   'Haz clic para ver todo <span class="arrow"></span>',
+      collapse: 'Haz clic para contraer <span class="arrow up"></span>'
+    },
+    uk: {
+      expand:   'Натисніть, щоб побачити все <span class="arrow"></span>',
+      collapse: 'Натисніть, щоб згорнути <span class="arrow up"></span>'
+    },
+    tr: {
+      expand:   'Tümünü görmek için tıklayın <span class="arrow"></span>',
+      collapse: 'Daraltmak için tıklayın <span class="arrow up"></span>'
+    },
+    ar: {
+      expand:   'انقر لعرض الكل <span class="arrow"></span>',
+      collapse: 'انقر للطي <span class="arrow up"></span>'
+    },
+    vi: {
+      expand:   'Nhấp để xem tất cả <span class="arrow"></span>',
+      collapse: 'Nhấp để thu gọn <span class="arrow up"></span>'
+    },
+    th: {
+      expand:   'คลิกเพื่อดูทั้งหมด <span class="arrow"></span>',
+      collapse: 'คลิกเพื่อย่อ <span class="arrow up"></span>'
+    },
+    pt: {
+      expand:   'Clique para ver tudo <span class="arrow"></span>',
+      collapse: 'Clique para recolher <span class="arrow up"></span>'
+    },
+    fr: {
+      expand:   'Cliquez pour tout voir <span class="arrow"></span>',
+      collapse: 'Cliquez pour réduire <span class="arrow up"></span>'
+    },
+    de: {
+      expand:   'Klicken, um alles zu sehen <span class="arrow"></span>',
+      collapse: 'Klicken, um zu reduzieren <span class="arrow up"></span>'
+    }
+  };
+
+  
+  $('.form-show.collapsible').each(function(){
+    var $wrapper   = $(this),
+        $btn       = $wrapper.find('.toggle-btn'),
+        fullH      = $wrapper.prop('scrollHeight'),
+        btnOffsetY = 100,
+        expandScroll;
+
+   
+    var texts = i18n[lang] || i18n['en'];
+
+    
+    $btn.html(texts.expand);
+
+
+    function fixButton(){
+      var wrapRect = $wrapper[0].getBoundingClientRect(),
+          rectTop  = wrapRect.top,
+          rectBot  = wrapRect.bottom,
+          midX     = wrapRect.left + wrapRect.width / 2,
+          btnY     = window.innerHeight - btnOffsetY;
+
+      $btn.css({
+        position:  'fixed',
+        bottom:    btnOffsetY + 'px',
+        left:      midX + 'px',
+        transform: 'translateX(-50%)'
+      });
+
+      if (btnY > rectTop && btnY < rectBot) {
+        $btn.show();
+      } else {
+        $btn.hide();
+      }
+    }
+
+    $btn.on('click', function(){
+      var $wrap = $(this).closest('.form-show');
+      if ($wrap.hasClass('collapsible')) {
+        expandScroll = $(window).scrollTop();
+        $wrap.removeClass('collapsible').addClass('expanded');
+        $btn.html(texts.collapse);
+        fixButton();
+        $(window).on('scroll resize', fixButton);
+      } else {
+        $wrap.removeClass('expanded').addClass('collapsible');
+        $btn.html(texts.expand);
+        $btn.css({
+          position:  'absolute',
+          bottom:    btnOffsetY + 'px',
+          left:      '50%',
+          transform: 'translateX(-50%)'
+        }).show();
+        $(window).off('scroll resize', fixButton);
+        $('html, body').animate({ scrollTop: expandScroll }, 300);
+      }
+    });
+  });
+	  
+	  
+	  
+	  $('.pro-list06 ul li').click(function() {
+		$(this).toggleClass('select');
+	});
+
+	$('.pro-list07 ul li').click(function() {
+		$(this).toggleClass('select');
+	});
+				
+
+})
+
